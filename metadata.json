@@ -1,0 +1,6 @@
+{
+  "name": "CoinTask",
+  "description": "Reward tasks, Adsterra and Monetag ads, coin exchange, job posting, withdrawals with commission, and admin control panel powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

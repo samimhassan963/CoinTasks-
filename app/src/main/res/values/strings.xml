@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">CoinTask</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="nav_earn">আর্ন করুন</string>
+    <string name="nav_ads">অ্যাড হাব</string>
+    <string name="nav_jobs">জবস</string>
+    <string name="nav_wallet">ওয়ালেট</string>
+    <string name="nav_admin">এডমিন</string>
+    <string name="cd_app_logo">CoinTask লোগো</string>
+    <string name="cd_hero_banner">রিওয়ার্ড ব্যানার</string>
+    <string name="cd_ad_banner">স্পন্সরড অ্যাড ব্যানার</string>
+    <string name="cd_empty_state">কোনো আইটেম পাওয়া যায়নি</string>
+    <string name="cd_back">পেছনে যান</string>
+    <string name="cd_sign_out">সাইন আউট</string>
+    <string name="cd_admin_panel">এডমিন প্যানেল</string>
+</resources>

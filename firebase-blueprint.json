@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted UID entry granting admin privileges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Verified email address." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when added." }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application configuration controlled by admin (Adsterra, Monetag, rates, commissions).",
+      "type": "object",
+      "properties": {
+        "adsterraDirectUrl": { "type": "string", "description": "Adsterra direct link / smartlink HTTPS URL." },
+        "adsterraBannerUrl": { "type": "string", "description": "Adsterra secondary / banner landing HTTPS URL." },
+        "monetagSmartlinkUrl": { "type": "string", "description": "Monetag smartlink HTTPS URL." },
+        "monetagZoneId": { "type": "string", "description": "Monetag zone identifier or reference ID." },
+        "adsterraRewardCoins": { "type": "integer", "description": "Coins earned per completed Adsterra ad view." },
+        "monetagRewardCoins": { "type": "integer", "description": "Coins earned per completed Monetag ad view." },
+        "adDurationSeconds": { "type": "integer", "description": "Minimum watch countdown seconds before claiming reward." },
+        "dailyAdLimit": { "type": "integer", "description": "Maximum network ad claims allowed per user per day." },
+        "coinsPerUnit": { "type": "integer", "description": "Coins required for 1 currency unit during coin exchange." },
+        "currencySymbol": { "type": "string", "description": "Display currency symbol (e.g., BDT symbol or USD)." },
+        "minWithdrawAmount": { "type": "number", "description": "Minimum withdrawal request amount in currency units." },
+        "withdrawCommissionPercent": { "type": "number", "description": "Admin withdrawal commission percentage (0-50)." },
+        "minTopUpAmount": { "type": "number", "description": "Minimum top-up deposit amount." },
+        "costPerAdView": { "type": "number", "description": "Cost charged to advertisers per view in currency units." },
+        "jobPlatformFeePercent": { "type": "number", "description": "Platform fee percentage on posted micro jobs." },
+        "noticeText": { "type": "string", "description": "Announcement banner text shown on the home dashboard." },
+        "maintenanceMode": { "type": "boolean", "description": "Whether the app is temporarily paused for maintenance." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest update." }
+      },
+      "required": [
+        "adsterraRewardCoins",
+        "monetagRewardCoins",
+        "adDurationSeconds",
+        "dailyAdLimit",
+        "coinsPerUnit",
+        "currencySymbol",
+        "minWithdrawAmount",
+        "withdrawCommissionPercent",
+        "minTopUpAmount",
+        "costPerAdView",
+        "jobPlatformFeePercent",
+        "maintenanceMode",
+        "updatedAt"
+      ]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Admin-managed payment method for top-ups and withdrawals (bKash, Nagad, Rocket, USDT, etc.).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Method name." },
+        "accountNumber": { "type": "string", "description": "Admin receiving number or wallet address." },
+        "accountType": { "type": "string", "enum": ["PERSONAL", "AGENT", "MERCHANT", "CRYPTO"] },
+        "instructions": { "type": "string", "description": "Payment instructions for users." },
+        "supportsTopUp": { "type": "boolean", "description": "Enabled for user top-ups." },
+        "supportsWithdraw": { "type": "boolean", "description": "Enabled for user withdrawals." },
+        "enabled": { "type": "boolean", "description": "Visible to regular users." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "accountNumber", "accountType", "supportsTopUp", "supportsWithdraw", "enabled", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account, wallet balances, and daily ad stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "phoneNumber": { "type": "string", "description": "Optional user contact/payout phone number." },
+        "coinBalance": { "type": "integer" },
+        "cashBalance": { "type": "number" },
+        "totalEarnedCoins": { "type": "integer" },
+        "totalWithdrawn": { "type": "number" },
+        "adsWatchedToday": { "type": "integer" },
+        "lastAdDate": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "coinBalance",
+        "cashBalance",
+        "totalEarnedCoins",
+        "totalWithdrawn",
+        "adsWatchedToday",
+        "lastAdDate",
+        "role",
+        "banned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable activity record under a user's private transactions subcollection.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["AD_REWARD", "USER_AD_REWARD", "JOB_REWARD", "EXCHANGE", "TOPUP", "WITHDRAW", "AD_SPEND", "JOB_SPEND", "REFUND"]
+        },
+        "title": { "type": "string" },
+        "coinDelta": { "type": "integer" },
+        "cashDelta": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "coinDelta", "cashDelta", "createdAt"]
+    },
+    "AdCampaign": {
+      "title": "AdCampaign",
+      "description": "User-funded advertisement campaign viewable by other users for coins.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "targetUrl": { "type": "string" },
+        "networkTag": { "type": "string", "enum": ["USER_AD", "SPONSOR"] },
+        "rewardCoins": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "completedViews": { "type": "integer" },
+        "costPerView": { "type": "number" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "COMPLETED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "title",
+        "description",
+        "targetUrl",
+        "networkTag",
+        "rewardCoins",
+        "durationSeconds",
+        "totalViews",
+        "completedViews",
+        "costPerView",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MicroJob": {
+      "title": "MicroJob",
+      "description": "User-posted micro job with proof instructions and coin rewards.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "proofHint": { "type": "string" },
+        "targetUrl": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "totalSlots": { "type": "integer" },
+        "completedSlots": { "type": "integer" },
+        "costPerSlot": { "type": "number" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "COMPLETED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "title",
+        "instructions",
+        "proofHint",
+        "targetUrl",
+        "rewardCoins",
+        "totalSlots",
+        "completedSlots",
+        "costPerSlot",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobSubmission": {
+      "title": "JobSubmission",
+      "description": "Worker proof submission for a micro job, reviewed by job owner or admin.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "jobOwnerId": { "type": "string" },
+        "workerId": { "type": "string" },
+        "workerName": { "type": "string" },
+        "proofText": { "type": "string" },
+        "rewardCoins": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "jobId",
+        "jobTitle",
+        "jobOwnerId",
+        "workerId",
+        "workerName",
+        "proofText",
+        "rewardCoins",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TopUpRequest": {
+      "title": "TopUpRequest",
+      "description": "User deposit request awaiting admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "methodId": { "type": "string" },
+        "methodName": { "type": "string" },
+        "accountInfo": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "methodId", "methodName", "accountInfo", "transactionId", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "WithdrawRequest": {
+      "title": "WithdrawRequest",
+      "description": "User withdrawal request with computed commission fee and net payable amount.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "methodId": { "type": "string" },
+        "methodName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "grossAmount": { "type": "number" },
+        "commissionPercent": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "methodId",
+        "methodName",
+        "accountNumber",
+        "grossAmount",
+        "commissionPercent",
+        "commissionAmount",
+        "netAmount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role records."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global Adsterra/Monetag, reward, exchange, and commission setup (doc ID: main)."
+    },
+    "/payment_methods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Admin-configured top-up and withdrawal methods."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles and wallet balances."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Per-user coin and cash transaction history."
+    },
+    "/ad_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/AdCampaign" },
+      "description": "User-run advertisement campaigns."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/MicroJob" },
+      "description": "User-posted micro jobs."
+    },
+    "/job_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/JobSubmission" },
+      "description": "Worker proof submissions for micro jobs."
+    },
+    "/topup_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/TopUpRequest" },
+      "description": "User top-up deposit requests."
+    },
+    "/withdraw_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/WithdrawRequest" },
+      "description": "User withdrawal requests with commission tracking."
+    }
+  }
+}
